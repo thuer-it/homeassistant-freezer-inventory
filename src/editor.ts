@@ -29,6 +29,7 @@ const TEXTS: Record<string, Record<string, string>> = {
     auto_close: "Automaticky zavřít po nečinnosti (sekundy, prázdné = vypnuto)",
     label_format: "Formát štítku",
     label_a4: "Arch A4 (88×36 mm)",
+    label_auto: "Automaticky (založený štítek)",
     label_dpi: "Rozlišení tiskárny",
     label_qr: "QR kód na štítku",
     label_action: "Tisk štítků",
@@ -67,6 +68,7 @@ const TEXTS: Record<string, Record<string, string>> = {
     auto_close: "Auto-close after inactivity (seconds, empty = off)",
     label_format: "Label format",
     label_a4: "A4 sheet (88×36 mm)",
+    label_auto: "Automatic (loaded label)",
     label_dpi: "Printer resolution",
     label_qr: "QR code on label",
     label_action: "Label printing",
@@ -105,6 +107,7 @@ const TEXTS: Record<string, Record<string, string>> = {
     auto_close: "Bei Inaktivität automatisch schließen (Sekunden, leer = aus)",
     label_format: "Etikettenformat",
     label_a4: "A4-Bogen (88×36 mm)",
+    label_auto: "Automatisch (eingelegtes Etikett)",
     label_dpi: "Druckerauflösung",
     label_qr: "QR-Code auf dem Etikett",
     label_action: "Etikettendruck",
@@ -334,6 +337,9 @@ class FreezerInventoryCardEditor extends LitElement {
             }}
           >
             <option value="a4" ?selected=${!c.label_format}>${t.label_a4}</option>
+            <option value="auto" ?selected=${c.label_format === "auto"}>
+              ${t.label_auto}
+            </option>
             ${["50x30", "50x25", "40x30", "30x20", "40x12", "30x15"].map(
               (size) => html`
                 <option value=${size} ?selected=${c.label_format === size}>

@@ -586,8 +586,11 @@ export function drawJarCanvas(
 
   ctx.lineWidth = line;
 
+  const compact = widthMm < 40 && heightMm >= 20;
   const icon = Math.min(18 * ux, 18 * uy);
-  drawIcon(ctx, item.product_name, kind, 2.5 * ux, (height - icon) / 2, icon, line);
+  if (!compact) {
+    drawIcon(ctx, item.product_name, kind, 2.5 * ux, (height - icon) / 2, icon, line);
+  }
 
   const locale =
     ({ de: "de-DE", de_at: "de-AT", cs: "cs-CZ" } as Record<string, string>)[
@@ -598,9 +601,20 @@ export function drawJarCanvas(
     year: "numeric",
   });
 
+  const serif = "Georgia, serif";
+  if (compact) {
+    // narrow labels: name across the full width, picture and details below
+    const small = Math.min(width * 0.4, height * 0.58);
+    centered(ctx, item.product_name, width / 2, height * 0.18, width * 0.94, height * 0.22, "700", serif);
+    drawIcon(ctx, item.product_name, kind, width * 0.03, height * 0.36, small, height / 70);
+    const tx = width * 0.71;
+    const tw = width * 0.54;
+    centered(ctx, item.note || l("jar_homemade"), tx, height * 0.52, tw, height * 0.13);
+    centered(ctx, date, tx, height * 0.74, tw, height * 0.13);
+    return threshold(canvas);
+  }
   const cx = 35 * ux;
   const max = 26 * ux;
-  const serif = "Georgia, serif";
   centered(ctx, item.product_name, cx, 8 * uy, max, 5.2 * u, "700", serif);
   ctx.lineWidth = line / 2;
   ctx.beginPath();

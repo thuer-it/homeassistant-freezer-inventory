@@ -38,6 +38,7 @@ export const de_at: Record<string, string> = {
   quantity: "Anzahl Packerl",
   add_to_freezer: "IN DEN TIEFKÜHLER",
   add_and_print: "EINLAGERN & ETIKETTEN DRUCKEN",
+  label_size_unknown: "Etikettengröße des Druckers unbekannt – nicht gedruckt",
   print_only: "NUR DRUCKEN",
   save: "SPEICHERN",
   cancel: "ABBRECHEN",

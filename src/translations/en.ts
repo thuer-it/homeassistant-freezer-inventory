@@ -37,6 +37,7 @@ export const en: Record<string, string> = {
   quantity: "Number of packages",
   add_to_freezer: "ADD TO FREEZER",
   add_and_print: "ADD & PRINT LABELS",
+  label_size_unknown: "Label size of the printer unknown – not printed",
   print_only: "PRINT ONLY",
   save: "SAVE",
   cancel: "CANCEL",

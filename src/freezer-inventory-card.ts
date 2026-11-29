@@ -34,6 +34,7 @@ import {
   niimbotPrintData,
   parseLabelFormat,
   printLabels,
+  loadedLabelFormat,
   printUnsupported,
   qrAppLink,
   qrLink,
@@ -42,7 +43,7 @@ import {
   shareLabelImages,
 } from "./labels";
 
-const CARD_VERSION = "1.6.1-thuer.5";
+const CARD_VERSION = "1.6.1-thuer.6";
 const forkBadge = html`<span class="fork-badge">thuer-it</span>`;
 const DEFAULT_FREEZER = "main_freezer";
 const UNDO_TIMEOUT = 6000;
@@ -616,7 +617,17 @@ class FreezerInventoryCard extends LitElement {
 
   private async _print(items: FreezerItem[]) {
     const l = this._localize;
-    const format = parseLabelFormat(this._config.label_format);
+    let format = parseLabelFormat(this._config.label_format);
+    if (this._config.label_format === "auto") {
+      const loaded = this.hass
+        ? loadedLabelFormat(this.hass, this._config.label_printer)
+        : null;
+      if (!loaded) {
+        this._showToast(l("label_size_unknown"));
+        return;
+      }
+      format = loaded;
+    }
     if (this._config.label_action === "niimbot") {
       // Direct print through the hass-niimbot integration
       if (!this.hass) return;

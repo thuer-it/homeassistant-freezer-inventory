@@ -87,6 +87,29 @@ export function parseLabelFormat(value: string | undefined): LabelFormat {
   return { width: Number(match[1]), height: Number(match[2]) };
 }
 
+/**
+ * Size of the label roll loaded in the printer, as reported by the
+ * hass-niimbot "cloud label info" sensor. null when it is unknown or when
+ * several printers report different sizes and none is configured.
+ */
+export function loadedLabelFormat(
+  hass: {
+    states: Record<string, { attributes: Record<string, unknown> }>;
+    entities?: Record<string, { device_id?: string | null }>;
+  },
+  deviceId?: string
+): LabelFormat | null {
+  const sizes = new Map<string, LabelFormat>();
+  for (const [entityId, state] of Object.entries(hass.states)) {
+    if (!/^sensor\..*_cloud_label_info(_\d+)?$/.test(entityId)) continue;
+    if (deviceId && hass.entities?.[entityId]?.device_id !== deviceId) continue;
+    const width = Number(state.attributes.label_width_mm);
+    const height = Number(state.attributes.label_height_mm);
+    if (width > 0 && height > 0) sizes.set(`${width}x${height}`, { width, height });
+  }
+  return sizes.size === 1 ? [...sizes.values()][0] : null;
+}
+
 function labelHtml(
   item: FreezerItem,
   l: LocalizeFunc,

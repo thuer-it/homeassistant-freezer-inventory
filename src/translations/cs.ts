@@ -37,6 +37,7 @@ export const cs: Record<string, string> = {
   quantity: "Počet balíčků",
   add_to_freezer: "PŘIDAT DO MRAZÁKU",
   add_and_print: "PŘIDAT A VYTISKNOUT ŠTÍTKY",
+  label_size_unknown: "Velikost štítku v tiskárně není známa – netisknuto",
   print_only: "JEN VYTISKNOUT",
   save: "ULOŽIT",
   cancel: "ZRUŠIT",
