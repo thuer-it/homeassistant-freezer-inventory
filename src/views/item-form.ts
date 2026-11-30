@@ -1,12 +1,13 @@
 import { LitElement, html, css, nothing } from "lit";
 import { property, state } from "lit/decorators.js";
-import type { FreezerItem, Product } from "../types";
+import type { Category, FreezerItem, Product } from "../types";
 import type { LocalizeFunc } from "../localize";
 import { fireEvent } from "../ha-helpers";
 import { sharedStyles } from "../styles";
 
 export interface ItemFormResult {
   product_id?: string;
+  category_id?: string;
   product_name: string;
   month: number;
   year: number;
@@ -25,6 +26,8 @@ export class FiItemForm extends LitElement {
   @property({ attribute: false }) item: FreezerItem | null = null;
   @property({ attribute: false }) submitting = false;
   @property({ attribute: false }) allowPrintOnly = false;
+  @property({ attribute: false }) categories: Category[] = [];
+  @state() private _category = "";
   @property({ attribute: false }) errorText = "";
 
   @state() private _name = "";
@@ -92,6 +95,12 @@ export class FiItemForm extends LitElement {
   private _printAfter = false;
   private _printOnly = false;
 
+  /** Offer a category when adding something that does not bring one. */
+  private get _askCategory(): boolean {
+    if (this._isEdit || !this.categories.length) return false;
+    return !this.categories.some((c) => c.id === this.product?.category_id);
+  }
+
   private _submit() {
     const l = this.localize;
     this._validationError = "";
@@ -147,6 +156,9 @@ export class FiItemForm extends LitElement {
       note: this._note.trim(),
       quantity: this._quantity,
     };
+    if (this._askCategory && this._category) {
+      result.category_id = this._category;
+    }
     if (this._isEdit) {
       result.original_weight = originalWeight;
     }
@@ -224,6 +236,33 @@ export class FiItemForm extends LitElement {
                 @input=${(e: InputEvent) =>
                   (this._name = (e.target as HTMLInputElement).value)}
               />
+            </div>
+          `
+        : nothing}
+
+      ${this._askCategory
+        ? html`
+            <div class="field">
+              <label for="category">${l("item_category")}</label>
+              <select
+                id="category"
+                @change=${(e: Event) =>
+                  (this._category = (e.target as HTMLSelectElement).value)}
+              >
+                <option value="" ?selected=${!this._category}>
+                  ${l("uncategorized")}
+                </option>
+                ${this.categories
+                  .filter((c) => c.enabled)
+                  .map(
+                    (c) => html`<option
+                      value=${c.id}
+                      ?selected=${this._category === c.id}
+                    >
+                      ${c.name}
+                    </option>`
+                  )}
+              </select>
             </div>
           `
         : nothing}

@@ -120,6 +120,10 @@
           "name": "Název produktu",
           "description": "Vlastní název produktu. Povinné je buď toto, nebo ID produktu."
         },
+        "category_id": {
+          "name": "ID kategorie",
+          "description": "Kategorie pro položku, jejíž produkt žádnou nemá (volitelné)."
+        },
         "month": {
           "name": "Měsíc",
           "description": "Měsíc zamrazení (1–12)."

@@ -43,7 +43,7 @@ import {
   shareLabelImages,
 } from "./labels";
 
-const CARD_VERSION = "1.6.1-thuer.6";
+const CARD_VERSION = "1.6.1-thuer.7";
 const forkBadge = html`<span class="fork-badge">thuer-it</span>`;
 const DEFAULT_FREEZER = "main_freezer";
 const UNDO_TIMEOUT = 6000;
@@ -455,6 +455,7 @@ class FreezerInventoryCard extends LitElement {
         freezer_id: this._freezerId,
         product_id: this._customProduct ? undefined : this._pickedProduct?.id,
         product_name: result.product_name,
+        category_id: result.category_id,
         month: result.month,
         year: result.year,
         weight: result.weight ?? undefined,
@@ -497,9 +498,8 @@ class FreezerInventoryCard extends LitElement {
     result: ItemFormResult,
     product: typeof this._pickedProduct
   ): FreezerItem[] {
-    const category = product?.category_id
-      ? this._categories.find((c) => c.id === product.category_id)
-      : undefined;
+    const categoryId = product?.category_id || result.category_id;
+    const category = this._categories.find((c) => c.id === categoryId);
     return ids.map((id) => ({
       id,
       product_id: product?.id ?? null,
@@ -854,6 +854,7 @@ class FreezerInventoryCard extends LitElement {
             .item=${this._view === "edit" ? this._selectedItem : null}
             .submitting=${this._busy}
             .allowPrintOnly=${this._config.label_qr === false}
+            .categories=${this._categories}
             .errorText=${this._errorText}
             @fi-form-submit=${this._onFormSubmit}
             @fi-form-cancel=${() => this._backToList()}

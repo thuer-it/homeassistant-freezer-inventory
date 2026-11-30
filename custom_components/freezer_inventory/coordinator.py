@@ -415,6 +415,7 @@ class FreezerInventoryCoordinator:
         *,
         product_id: str | None = None,
         product_name: str | None = None,
+        category_id: str | None = None,
         month: Any,
         year: Any,
         weight: Any = None,
@@ -439,8 +440,10 @@ class FreezerInventoryCoordinator:
             if not 1 <= quantity <= MAX_QUANTITY:
                 raise InventoryError(ERR_INVALID_QUANTITY, {"quantity": str(quantity)})
 
-            category_id: str | None = None
-            category_name: str | None = None
+            # the product's category wins; the argument covers items without one
+            category = self._get_category(category_id) if category_id else None
+            category_id = category.id if category else None
+            category_name: str | None = category.name if category else None
             if product_id is not None:
                 product = self._get_product(product_id)
                 if product_name is None:

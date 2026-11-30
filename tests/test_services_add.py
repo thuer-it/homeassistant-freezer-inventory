@@ -101,3 +101,22 @@ async def test_add_item_requires_product(hass, setup_integration):
 async def test_add_item_unknown_freezer(hass, setup_integration):
     with pytest.raises(ServiceValidationError):
         await add_item(hass, freezer_id="nope")
+
+
+async def test_add_custom_product_with_category(hass, setup_integration):
+    category = hass.data[DOMAIN].categories()[0]
+    await hass.services.async_call(
+        DOMAIN,
+        "add_item",
+        {
+            "freezer_id": DEFAULT_FREEZER_ID,
+            "product_name": "Neu",
+            "category_id": category["id"],
+            "month": 6,
+            "year": 2026,
+        },
+        blocking=True,
+    )
+    item = get_items(hass)[0]
+    assert item["category_id"] == category["id"]
+    assert item["category_name"] == category["name"]

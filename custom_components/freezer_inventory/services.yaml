@@ -15,6 +15,11 @@ add_item:
       example: Kuřecí prsa
       selector:
         text:
+    category_id:
+      required: false
+      example: sirupe
+      selector:
+        text:
     month:
       required: true
       example: 7

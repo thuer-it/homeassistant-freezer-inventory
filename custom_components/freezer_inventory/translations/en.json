@@ -120,6 +120,10 @@
           "name": "Product name",
           "description": "Free-text product name. Either this or a product ID is required."
         },
+        "category_id": {
+          "name": "Category ID",
+          "description": "Category for an item whose product has none (optional)."
+        },
         "month": {
           "name": "Month",
           "description": "Month the item was frozen (1–12)."

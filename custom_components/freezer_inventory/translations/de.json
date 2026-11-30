@@ -120,6 +120,10 @@
           "name": "Produktname",
           "description": "Freier Produktname. Entweder dies oder eine Produkt-ID ist erforderlich."
         },
+        "category_id": {
+          "name": "Kategorie-ID",
+          "description": "Kategorie für Einträge, deren Produkt keine hat (optional)."
+        },
         "month": {
           "name": "Monat",
           "description": "Monat des Einfrierens (1–12)."

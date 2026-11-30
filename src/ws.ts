@@ -93,6 +93,7 @@ export interface AddItemData {
   freezer_id: string;
   product_id?: string;
   product_name?: string;
+  category_id?: string;
   month: number;
   year: number;
   weight?: number;
