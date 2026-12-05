@@ -370,6 +370,23 @@ function drawIcon(
     ]);
     leaf([0.5, 0.18], [0.92, 0.08]);
     leaf([0.5, 0.18], [0.1, 0.1]);
+  } else if (/mispel|medlar/.test(key)) {
+    // medlar: round fruit hanging from a short stem, open calyx with five sepals at the bottom
+    circle([0.5, 0.44], 0.33);
+    path([[[0.5, 0.12], [0.5, 0.07], [0.56, 0.02]]]);
+    leaf([0.5, 0.1], [0.94, 0.08]);
+    leaf([0.5, 0.1], [0.08, 0.1]);
+    ctx.lineWidth = line;
+    ctx.beginPath();
+    ctx.ellipse(...at([0.5, 0.77]), 0.13 * s, 0.05 * s, 0, 0, 2 * Math.PI);
+    ctx.fillStyle = "#000";
+    ctx.fill();
+    ctx.stroke();
+    const sepals: P[] = [[0.1, 0.9], [0.26, 0.99], [0.5, 1.0], [0.74, 0.99], [0.9, 0.9]];
+    sepals.forEach((tip) => leaf([0.5, 0.78], tip));
+    path([[[0.3, 0.3], [0.32, 0.22], [0.4, 0.2]]], line / 2);
+    const specks: P[] = [[0.58, 0.32], [0.66, 0.46], [0.4, 0.52], [0.54, 0.58], [0.3, 0.42]];
+    specks.forEach((sp) => circle(sp, 0.016, "#000", line / 2));
   } else if (/cola|eberraute/.test(key)) {
     // southernwood: upright sprigs with fine, feathery leaves
     const sprig = (from: P, to: P) => {
