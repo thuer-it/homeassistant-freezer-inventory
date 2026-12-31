@@ -105,7 +105,14 @@ export function loadedLabelFormat(
     if (deviceId && hass.entities?.[entityId]?.device_id !== deviceId) continue;
     const width = Number(state.attributes.label_width_mm);
     const height = Number(state.attributes.label_height_mm);
-    if (width > 0 && height > 0) sizes.set(`${width}x${height}`, { width, height });
+    if (!(width > 0 && height > 0)) continue;
+    // Rolls fed sideways (e.g. T50*30) report the size along the feed, the
+    // print size in pixels has the orientation the label is read in.
+    const pw = Number(state.attributes.print_width_px);
+    const ph = Number(state.attributes.print_height_px);
+    const swap = pw > 0 && ph > 0 && pw > ph !== width > height;
+    const size = swap ? { width: height, height: width } : { width, height };
+    sizes.set(`${size.width}x${size.height}`, size);
   }
   return sizes.size === 1 ? [...sizes.values()][0] : null;
 }
