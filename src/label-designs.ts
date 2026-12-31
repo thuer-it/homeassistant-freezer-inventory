@@ -387,6 +387,21 @@ function drawIcon(
     path([[[0.3, 0.3], [0.32, 0.22], [0.4, 0.2]]], line / 2);
     const specks: P[] = [[0.58, 0.32], [0.66, 0.46], [0.4, 0.52], [0.54, 0.58], [0.3, 0.42]];
     specks.forEach((sp) => circle(sp, 0.016, "#000", line / 2));
+  } else if (/orange/.test(key)) {
+    // whole orange with a leaf, in front of it a cut slice with segments
+    circle([0.4, 0.42], 0.33);
+    path([[[0.4, 0.09], [0.4, 0.05], [0.44, 0.02]]]);
+    leaf([0.41, 0.09], [0.86, 0.06]);
+    const peel: P[] = [[0.22, 0.3], [0.3, 0.22], [0.18, 0.46], [0.32, 0.38]];
+    peel.forEach((dimple) => circle(dimple, 0.012, "#000", line / 2));
+    const c: P = [0.65, 0.66];
+    circle(c, 0.32, "#fff");
+    circle(c, 0.25, "#fff", line / 2);
+    for (let k = 0; k < 8; k++) {
+      const t = (k * Math.PI) / 4;
+      path([[c, c, [c[0] + 0.25 * Math.cos(t), c[1] + 0.25 * Math.sin(t)]]], line / 2);
+    }
+    circle(c, 0.035, "#000", line / 2);
   } else if (/cola|eberraute/.test(key)) {
     // southernwood: upright sprigs with fine, feathery leaves
     const sprig = (from: P, to: P) => {
